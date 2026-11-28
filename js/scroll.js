@@ -157,6 +157,7 @@ function arrangeRoom() {
 }
 if (MODE === 'a') arrangeRoom();
 
+let SUB6 = null, subTarget = 0, subNow = 0;
 // Stop 6: Peter Skubic's real implant photographs (den Besten 2011, fig. 97) hang just behind
 // and above the pearl stand-in, facing the stop's camera, so one view frames both.
 if (gallery.byId.photo_skubic) {
@@ -168,12 +169,16 @@ if (gallery.byId.photo_skubic) {
     sk.position.set(pc.x + d.x * 0.32, pb.max.y + 0.36, pc.z + d.z * 0.32);
     sk.rotation.set(0, Math.atan2(-d.x, -d.z), 0);
     sk.updateMatrixWorld(true);
-    // frame the photographs and the pearls themselves (not the plinth under them)
-    const ub = boxFor({ obj: 'pearls', model: true }).clone().union(boxFor({ obj: 'photo_skubic' })), uc = ub.getCenter(new THREE.Vector3());
-    s6.box = { world: [...ub.min.toArray(), ...ub.max.toArray()] };
     s6.focusIds = ['pearls', 'photo_skubic'];
-    // step back from the pearl close-up so the photographs and the pearls share one calm, level view
-    s6.cam = { ...s6.cam, target: uc.toArray(), pos: [uc.x - d.x * 1.9, uc.y + 0.04, uc.z - d.z * 1.9] };
+    // Stop 6 reads in two beats, in the order the paragraph names them: the camera arrives
+    // close on the pearls (the original stop-6 view), then, while the text is read, rises to
+    // Skubic's photographs. The blend runs on the first part of the hold (see SUB6 in render).
+    const pcB = boxFor({ obj: 'photo_skubic' }).getCenter(new THREE.Vector3());
+    SUB6 = {
+      i: secs.indexOf(s6),
+      A: { cam: { ...s6.cam }, box: s6.box, fit: s6.fit },
+      B: { cam: { pos: [pcB.x - d.x * 1.6, pcB.y, pcB.z - d.z * 1.6], target: pcB.toArray(), fov: 30 }, box: { obj: 'photo_skubic' }, fit: ['contain', 0.9] },
+    };
   }
 }
 
@@ -308,6 +313,15 @@ function measure() {
     }
     return v;
   });
+  if (SUB6) {
+    const sec = secs[SUB6.i], p = narrow ? [6, 94, 6, 94] : sec.plate;
+    const plate = [p[0] / 100 * W, p[1] / 100 * W, p[2] / 100 * H, p[3] / 100 * H];
+    const mk = (o) => {
+      const ps = V(o.cam.pos), tg = V(o.cam.target), dd = tg.clone().sub(ps);
+      return { view: { pos: ps, target: tg, yaw: Math.atan2(dd.x, -dd.z), pitch: Math.atan2(dd.y, Math.hypot(dd.x, dd.z)) }, frame: frameFor(o.cam, o.box, plate, o.fit, W, H) };
+    };
+    SUB6.a = mk(SUB6.A); SUB6.b = mk(SUB6.B);
+  }
   // Stop i is reached when its block sits in the middle of the reading area. The camera
   // then holds while the text is read and only leaves when the next section's heading
   // comes up at the bottom of the screen.
@@ -325,6 +339,7 @@ function measure() {
     return Math.max(a, h);
   });
   sTarget = sNow = scrollToS(scrollY);
+  subTarget = subNow = subFromScroll(scrollY);
   updateUi(true);
 }
 
@@ -385,7 +400,12 @@ indexLinks.forEach((a) => a.addEventListener('click', (e) => {
 
 // ---------- Loop ----------
 let sTarget = 0, sNow = 0;
-addEventListener('scroll', () => { sTarget = scrollToS(scrollY); updateUi(); }, { passive: true });
+function subFromScroll(y) {   // 0 = on the pearls, 1 = on the photographs (over most of stop 6’s hold)
+  if (!SUB6) return 0;
+  const i = SUB6.i, len = Math.max(1, (holdEnd[i] - anchors[i]) * 0.9);
+  return clamp((y - anchors[i]) / len);
+}
+addEventListener('scroll', () => { sTarget = scrollToS(scrollY); subTarget = subFromScroll(scrollY); updateUi(); }, { passive: true });
 addEventListener('resize', measure);
 
 const lerp = (a, b, f) => a + (b - a) * f;
@@ -478,6 +498,13 @@ function render() {
   sNow = reduceMotion ? sTarget : sNow + (sTarget - sNow) * (1 - Math.exp(-dt * 9));
   if (Math.abs(sTarget - sNow) < 1e-4) sNow = sTarget;
   const sc = clamp(sNow, 0, N - 1);
+  if (SUB6 && SUB6.a) {
+    subNow = reduceMotion ? subTarget : subNow + (subTarget - subNow) * (1 - Math.exp(-dt * 9));
+    const k = smoother(subNow), A = SUB6.a, B = SUB6.b;
+    const pos = A.view.pos.clone().lerp(B.view.pos, k), target = A.view.target.clone().lerp(B.view.target, k), dd = target.clone().sub(pos);
+    views[SUB6.i] = { pos, target, yaw: Math.atan2(dd.x, -dd.z), pitch: Math.atan2(dd.y, Math.hypot(dd.x, dd.z)) };
+    frames[SUB6.i] = { fov: Math.exp(lerp(Math.log(A.frame.fov), Math.log(B.frame.fov), k)), off: [lerp(A.frame.off[0], B.frame.off[0], k), lerp(A.frame.off[1], B.frame.off[1], k)] };
+  }
   const a = Math.floor(sc), b = Math.min(N - 1, a + 1), f = sc - a;
   if (window.__peek) {
     const k = window.__peek;
@@ -548,7 +575,8 @@ function popCheck() {
   return out;
 }
 window.__gallery = {
-  goto(i) { scrollTo(0, anchors[i]); sTarget = sNow = scrollToS(anchors[i]); updateUi(true); },
+  goto(i) { scrollTo(0, anchors[i]); sTarget = sNow = scrollToS(anchors[i]); subTarget = subNow = subFromScroll(anchors[i]); updateUi(true); },
+  sub: () => ({ subTarget, subNow, SUB6: SUB6 && SUB6.i }),
   views: () => views, secs: () => secs.map((s) => ({ id: s.id, cam: s.cam })),
   anchors: () => anchors, holds: () => holdEnd, state: () => ({ sTarget, sNow }), popCheck, mode: MODE,
   scene, camera, renderer, objects: gallery.byId, frames: () => frames, boxFor,
