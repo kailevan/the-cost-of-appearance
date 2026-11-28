@@ -45,13 +45,13 @@ const OVERRIDE = {
     ? { cam: sections.find((s) => s.id === 's4').extra.cam, box: { obj: 'rabanne' }, plate: [58, 92, 12, 88], fit: ['contain', 0.92] }
     : { cam: { pos: [-0.81, 1.0, 6.6], target: [-0.81, 0.98, 0.2], fov: 14 }, plate: [55, 95, 14, 86], fit: ['contain', 0.95], box: { objs: ['rabanne', 'pacheco'] } },
   s5: { fit: ['contain', 0.72] },
-  s6: { plate: [56, 94, 20, 80] },
+  s6: { plate: [56, 94, 12, 86] },
   s8: { plate: [57, 93, 18, 80] },
   s9: { box: { objs: ALL_IDS }, plate: [53, 97, 10, 90], fit: FULL },
   references: { box: { objs: ALL_IDS }, plate: [53, 97, 10, 90], fit: FULL },
 };
 const secs = sections.map((s) => ({ ...s, ...(OVERRIDE[s.id] || {}), cam: { ...(OVERRIDE[s.id]?.cam || s.cam) } }));
-const focusOf = (sec) => (sec.box?.objs ? sec.box.objs : sec.box?.obj ? [sec.box.obj] : sec.focus && sec.focus !== 'gallery' ? [sec.focus] : []);
+const focusOf = (sec) => (sec.focusIds ? sec.focusIds : sec.box?.objs ? sec.box.objs : sec.box?.obj ? [sec.box.obj] : sec.focus && sec.focus !== 'gallery' ? [sec.focus] : []);
 
 // ---------- Text ----------
 const P = (html) => `<p>${html}</p>`;
@@ -66,7 +66,7 @@ const CAPTION = {
   s4: MODE !== 'c' ? 'Opposite: 3D reconstruction after Paco Rabanne, dress, 1967. Aluminium plates and rings. Rijksmuseum, Amsterdam, BK-2019-13.' : 'Opposite, left: Paco Rabanne, mini dress, 1967. Right: Nazareth Pacheco, <em>Sem título</em>, 1997. Both reconstructions.',
   s9: MODE === 't' ? '' : 'Opposite: every piece in the essay, in one room.',
   s5: 'Opposite: 3D model of a double-edge razor blade, 43 × 22 mm.',
-  s6: 'Opposite: 3D model of seven knotted pearls, a stand-in after den Besten’s account of Katinka Kaskeline, who in 1999 had seven pearls sewn into the skin of her underarm. No photograph of the work is known.',
+  s6: 'Opposite, front: 3D model of seven knotted pearls, a stand-in for Katinka Kaskeline’s 1999 work, of which no photograph is published. Behind: Peter Skubic, <em>Schmuck unter der Haut</em> (Jewellery under the Skin), 1975, reproduced from den Besten (2011), fig. 97.',
   s7: MODE === 't'
     ? 'Opposite: reconstruction after Nazareth Pacheco, <em>Sem título</em>, 1997, a section of the skirt showing the blade edges.'
     : 'Opposite: 3D reconstruction after Nazareth Pacheco, <em>Sem título</em>, 1997, detail of the blade edges.',
@@ -156,6 +156,26 @@ function arrangeRoom() {
   });
 }
 if (MODE === 'a') arrangeRoom();
+
+// Stop 6: Peter Skubic's real implant photographs (den Besten 2011, fig. 97) hang just behind
+// and above the pearl stand-in, facing the stop's camera, so one view frames both.
+if (gallery.byId.photo_skubic) {
+  const sk = gallery.byId.photo_skubic, s6 = secs.find((s) => s.id === 's6');
+  if (MODE === 't' || !s6) sk.visible = false;
+  else {
+    const pb = boxFor({ obj: 'pearls' }), pc = pb.getCenter(new THREE.Vector3());
+    const d = V(s6.cam.target).sub(V(s6.cam.pos)).setY(0).normalize();
+    sk.position.set(pc.x + d.x * 0.32, pb.max.y + 0.36, pc.z + d.z * 0.32);
+    sk.rotation.set(0, Math.atan2(-d.x, -d.z), 0);
+    sk.updateMatrixWorld(true);
+    // frame the photographs and the pearls themselves (not the plinth under them)
+    const ub = boxFor({ obj: 'pearls', model: true }).clone().union(boxFor({ obj: 'photo_skubic' })), uc = ub.getCenter(new THREE.Vector3());
+    s6.box = { world: [...ub.min.toArray(), ...ub.max.toArray()] };
+    s6.focusIds = ['pearls', 'photo_skubic'];
+    // step back from the pearl close-up so the photographs and the pearls share one calm, level view
+    s6.cam = { ...s6.cam, target: uc.toArray(), pos: [uc.x - d.x * 1.9, uc.y + 0.04, uc.z - d.z * 1.9] };
+  }
+}
 
 // ---------- The tunnel (option T) ----------
 // Pieces alternate between the walls in essay order. The MAM photograph hangs opposite the
