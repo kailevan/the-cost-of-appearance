@@ -76,10 +76,10 @@ function blockHTML(sec) {
   const t = sec.html, cap = CAPTION[sec.id] ? `<p class="cap">${CAPTION[sec.id]}</p>` : '';
   switch (sec.id) {
     case 'title':
-      return `<h1 class="display">Made to be looked at<span class="dek">The cost of appearance in Nazareth Pacheco’s razor blade dress.</span></h1>
+      return `<h1 class="display">The cost of appearance<span class="dek">Nazareth Pacheco’s razor blade dress.</span></h1>
         <p class="credits">Essay by Kai Levan<br>Culture and Identities, IFM Paris, 2026<br>Reconstruction after Nazareth Pacheco, <em>Sem título</em> (1997)</p>
         <p class="hint">Scroll to read</p>`;
-    case 's1': return `${kicker(sec)}<div class="stand">${P(t)}</div>${cap}`;
+    case 's1': return `${kicker(sec)}<div class="body">${P(t)}</div>${cap}`;   // the v5 intro is too long for the large lead type
     case 's5': return `${kicker(sec)}<p class="pq">‘${PULL_QUOTE}’</p><div class="body">${P(t)}</div>${cap}`;
     case 's6': {
       const i = t.indexOf('p. 125).') + 'p. 125).'.length;
@@ -349,7 +349,7 @@ function updateUi(force = false) {
   if (i === active && !force) return;
   active = i;
   const sec = secs[i];
-  rhL.textContent = i === 0 ? 'Culture and Identities' : 'Made to be looked at';
+  rhL.textContent = i === 0 ? 'Culture and Identities' : 'The cost of appearance';
   rhR.innerHTML = RH_RIGHT[sec.id] || '';
   folioL.textContent = String(2 * i + 2);
   folioR.textContent = String(2 * i + 3);

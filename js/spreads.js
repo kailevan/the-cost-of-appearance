@@ -31,7 +31,7 @@ export function spreadHTML(sec) {
   const t = sec.html;
   switch (sec.id) {
     case 'title': {
-      const [head, dek] = ['Made to be looked at', 'The cost of appearance in Nazareth Pacheco’s razor blade dress.'];
+      const [head, dek] = ['The cost of appearance', 'Nazareth Pacheco’s razor blade dress.'];
       return `
         <h1 class="display m-top">${head}<span class="dek">${dek}</span></h1>
         <p class="credits m-hide">Essay by Kai Levan<br>Culture and Identities, IFM Paris, 2026<br>Reconstruction after Nazareth Pacheco, <em>Sem título</em> (1997)</p>`;
