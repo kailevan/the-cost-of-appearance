@@ -1,0 +1,90 @@
+/* Option B: the spread as a scrolling web page.
+   Left page = the essay in normal document flow. Right page = a fixed window into the room.
+   Same type, grid and furniture as the magazine spreads (style.css); only the flow changes. */
+
+body.nav-scroll #stage { left: 0; width: 100vw; height: 100vh; z-index: 0; }
+
+/* The left page is paper laid over the room: pieces slide under it and vanish over a soft
+   edge just before the spine. */
+.veil-l {
+  position: fixed; top: 0; bottom: 0; left: 0; width: 53vw; z-index: 1; pointer-events: none;
+  background: linear-gradient(to right, var(--paper) 0, var(--paper) 84%, rgba(255,255,255,0) 100%);
+}
+
+/* The left page's reading window: text slides under a white band at the top (running head)
+   and the bottom (index, folio), like the edge of a page. */
+.veil-t, .veil-b { position: fixed; left: 0; width: 50vw; z-index: 3; pointer-events: none; }
+.veil-t { top: 0; height: 9.5vh; background: linear-gradient(var(--paper) 70%, rgba(255,255,255,0)); }
+.veil-b { bottom: 0; height: 15vh; background: linear-gradient(rgba(255,255,255,0), var(--paper) 45%); }
+
+.flow { position: relative; z-index: 2; width: 50vw; }
+.block {
+  position: relative;
+  min-height: 100vh;
+  padding: 16vh var(--m-in) 18vh var(--L0);
+  display: flex; flex-direction: column; justify-content: center;
+}
+.block > * { width: var(--area); }
+.block > * + * { margin-top: 1.4em; }
+
+.kicker { font: 700 var(--fs-small)/1.3 var(--times); }
+.block .body { width: var(--w-body); }
+.block .cap { width: var(--w-body); font: 400 var(--fs-small)/1.3 var(--times); margin-top: 2.2em; }
+
+.block--title { justify-content: space-between; padding-top: 7.6vh; padding-bottom: 12.5vh; }
+.block--title .display { font: 700 var(--fs-display)/0.9 var(--times); letter-spacing: -0.035em; }
+.block--title .display .dek { display: block; margin-top: 1.4vh; font: 700 var(--fs-dek)/1.05 var(--times); letter-spacing: -0.015em; }
+.block--title .credits { margin-top: auto; font: 700 var(--fs-credit)/1.15 var(--times); }
+.block--title .hint { font: 400 var(--fs-small)/1.3 var(--times); margin-top: 1.2em; }
+
+.block .stand { font: 700 var(--fs-stand)/1.13 var(--times); letter-spacing: -0.005em; }
+.block .pq { text-align: left; padding: 0; font: 700 var(--fs-quote)/1.08 var(--times); letter-spacing: -0.01em; margin: 0.6em 0 0.8em; }
+.block .statement { font: 400 var(--fs-large)/1.18 var(--times); letter-spacing: -0.005em; }
+.block .statement.is-concl { font: 400 var(--fs-concl)/1.15 var(--times); letter-spacing: -0.01em; }
+
+.block--references { justify-content: flex-start; padding-bottom: 30vh; }
+.block .refs { columns: 2; column-gap: var(--g); font: 400 var(--fs-note)/1.3 var(--times); }
+.block .refs p { break-inside: avoid; padding-left: 1em; text-indent: -1em; overflow-wrap: anywhere; margin-bottom: 1.3em; }
+.block .refs a { text-decoration: none; }
+.block .refs a:hover { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+
+/* Phones: the room is a band across the top, the essay scrolls beneath it. */
+@media (max-width: 900px) {
+  body.nav-scroll #stage { left: 0; width: 100vw; height: 42vh; z-index: 4; }
+  .veil-t { width: 100vw; top: 42vh; height: 5vh; background: linear-gradient(var(--paper), rgba(255,255,255,0)); }
+  .veil-b, .veil-l { display: none; }
+  .rh-l { z-index: 5; }
+  .flow { width: 100vw; padding-top: 42vh; }
+  .block { min-height: 70vh; padding: 6vh 16px 8vh; justify-content: flex-start; }
+  .block > *, .block .body, .block .cap { width: auto; }
+  .block--title { min-height: 58vh; }
+  .block--title .display { font-size: 44px; }
+  .block .refs { columns: 1; }
+}
+
+/* ---------- Printed-paper finish (js/paper.js) ---------- */
+/* The grain sits over everything, text and 3D, and darkens only very slightly (multiply). */
+.paper-grain {
+  position: fixed; inset: 0; z-index: 10; pointer-events: none;
+  background-size: 384px 384px;
+  mix-blend-mode: multiply;
+  opacity: 0.6;
+}
+/* Ink: warm near-black with a hair of spread; the uneven edge is an SVG filter on the text. */
+body.paper { --ink: #1a1816; color: var(--ink); }
+body.paper .flow, body.paper .rh, body.paper .folio, body.paper .index { text-shadow: 0 0 0.4px rgba(26, 24, 22, 0.22); }
+body.paper-2 .flow, body.paper-2 .rh, body.paper-2 .folio, body.paper-2 .index { filter: url(#ink); }
+
+/* ---------- Option T: the tunnel (js/tunnel.js) ---------- */
+/* The tunnel fills the right page edge to edge, so both of its walls are in view. */
+@media (min-width: 901px) {
+  body.nav-scroll.move-t #stage { left: 50vw; width: 50vw; }
+  body.move-t .veil-l { display: none; }
+}
+.walls-switch { white-space: nowrap; line-height: 1; }
+.walls-switch button {
+  font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer;
+}
+.walls-switch button[aria-pressed="true"] { font-weight: 700; }
+.walls-switch button:hover { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+.walls-switch button:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }

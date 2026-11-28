@@ -1,0 +1,167 @@
+{
+ "_note": "Units are metres, y up. glb.hand / glb.tripo: model path, or null to fall back (tripo -> hand -> procedural placeholder). Choose the variant with ?v=hand (default) or ?v=tripo. fit.<variant>: rotation (applied to the model), scale, anchor ('bottom' puts the model's lowest point at y, 'center' centres it), y (height of that anchor; for objects on a plinth it is measured from the plinth top), stand (adds a thin steel stand under a floating form).",
+ "objects": [
+  {
+   "id": "pacheco",
+   "kind": "dress",
+   "placeholder": "pachecoDress",
+   "glb": {
+    "hand": "assets/models/pacheco_dress_hand.glb"
+   },
+   "position": [
+    0.0,
+    0,
+    0.0
+   ],
+   "rotation": [
+    0,
+    -0.0,
+    0
+   ],
+   "scale": 1,
+   "caption": "Reconstruction after Nazareth Pacheco, <em>Sem título</em>, 1997. Crystals, beads, razor blades, nylon thread and acrylic, 129 × 39.5 × 8 cm. MAM São Paulo.",
+   "fit": {
+    "hand": {
+     "anchor": "bottom",
+     "y": 0.51
+    },
+    "tripo": {
+     "anchor": "bottom",
+     "y": 0.51
+    }
+   }
+  },
+  {
+   "id": "photo_mam",
+   "kind": "photo",
+   "image": "assets/images/pacheco_sem-titulo_1997_MAM_fialdini.jpg",
+   "imageSize": [
+    1516,
+    3650
+   ],
+   "height": 0.92,
+   "position": [
+    -2.877,
+    1.33,
+    1.221
+   ],
+   "rotation": [
+    0,
+    0.803,
+    0
+   ],
+   "scale": 1,
+   "caption": "Nazareth Pacheco, <em>Sem título</em>, 1997. MAM São Paulo, 1997.061-000.",
+   "credit": "© MAM São Paulo. Photograph: Romulo Fialdini, reproduced from Pereira (2012), fig. 37"
+  },
+  {
+   "id": "rabanne",
+   "kind": "dress",
+   "placeholder": "rabanneDress",
+   "glb": {
+    "hand": "assets/models/rabanne_dress_hand.glb"
+   },
+   "position": [
+    -1.627,
+    0,
+    0.346
+   ],
+   "rotation": [
+    0,
+    0.419,
+    0
+   ],
+   "scale": 1,
+   "caption": "Reconstruction after Paco Rabanne, mini dress, 1967. Aluminium plates and metal rings. Rijksmuseum, Amsterdam (BK-2019-13).",
+   "fit": {
+    "hand": {
+     "anchor": "bottom",
+     "y": 0
+    },
+    "tripo": {
+     "anchor": "bottom",
+     "y": 0.76,
+     "scale": 0.86,
+     "stand": true
+    }
+   }
+  },
+  {
+   "id": "blade",
+   "kind": "object",
+   "placeholder": "blade",
+   "plinth": [
+    0.3,
+    1.0,
+    0.3
+   ],
+   "glb": {
+    "hand": "assets/models/razor_blade_hand.glb"
+   },
+   "position": [
+    1.69,
+    0,
+    0.375
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "spin": 0.22,
+   "caption": "3D model of a double-edge razor blade, 43 × 22 mm.",
+   "fit": {
+    "hand": {
+     "anchor": "center",
+     "y": 0.18,
+     "rotation": [
+      0,
+      0,
+      1.5707963
+     ]
+    },
+    "tripo": {
+     "anchor": "center",
+     "y": 0.18
+    }
+   }
+  },
+  {
+   "id": "pearls",
+   "kind": "object",
+   "placeholder": "pearls",
+   "plinth": [
+    0.24,
+    1.0,
+    0.24
+   ],
+   "glb": {
+    "hand": "assets/models/pearl_strand_hand.glb"
+   },
+   "position": [
+    2.828,
+    0,
+    1.172
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "caption": "Seven knotted pearls, a stand-in after den Besten’s account of Katinka Kaskeline, who in 1999 had seven pearls sewn into the skin of her underarm. No photograph of the work is known.",
+   "fit": {
+    "hand": {
+     "anchor": "bottom",
+     "y": 0,
+     "rotation": [
+      0,
+      0.45,
+      0
+     ]
+    }
+   }
+  }
+ ]
+}

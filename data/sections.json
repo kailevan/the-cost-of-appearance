@@ -1,0 +1,480 @@
+{
+ "source": "Pacheco essay v5.2.md (verbatim; regenerate with gen_sections.py, do not hand-edit text)",
+ "title": "Made to be looked at: the cost of appearance in Nazareth Pacheco’s razor blade dress",
+ "sections": [
+  {
+   "id": "title",
+   "label": "Title",
+   "focus": "pacheco",
+   "cam": {
+    "pos": [
+     0.0,
+     1.15,
+     10.0
+    ],
+    "target": [
+     0.0,
+     1.15,
+     0.0
+    ],
+    "fov": 12
+   },
+   "plate": [
+    50,
+    100,
+    0,
+    100
+   ],
+   "fit": [
+    "contain",
+    0.86
+   ],
+   "box": {
+    "obj": "pacheco"
+   },
+   "clip": [
+    50,
+    100,
+    0,
+    100
+   ],
+   "full": true,
+   "kind": "title",
+   "html": "Made to be looked at: the cost of appearance in Nazareth Pacheco’s razor blade dress"
+  },
+  {
+   "id": "s1",
+   "label": "Sem título",
+   "focus": "pacheco",
+   "cam": {
+    "pos": [
+     0.35,
+     1.18,
+     7.6
+    ],
+    "target": [
+     0.0,
+     1.13,
+     0.0
+    ],
+    "fov": 14
+   },
+   "plate": [
+    55.4,
+    95.6,
+    11.3,
+    88.6
+   ],
+   "fit": [
+    "contain",
+    0.92
+   ],
+   "box": {
+    "obj": "pacheco"
+   },
+   "clip": [
+    50,
+    100,
+    0,
+    100
+   ],
+   "kind": "paragraph",
+   "html": "The 1997 artwork <em>Sem título</em>, which means “Untitled”, by Nazareth Pacheco is not a normal piece of clothing. The Brazilian artist made a sculpture, not something meant to be bought or worn. At first glance, it just looks like an evening dress. At the top, small crystals form the bust and the neckline, and below, rows of shiny metal pieces hang down, reflecting and catching the light, which gives the impression of sparkle. Looking closer, however, the viewer notices that the shiny metal pieces are in fact razor blades. They are not decorations glued on top of fabric; they are literally the body of the dress, blades linked together. Once the viewer notices the blades, the way they look at it changes: they start imagining what it would feel like to wear it and what the blades would do to their body. In this artwork, Pacheco takes a familiar form, the feminine evening dress that everyone recognises, and uses it to make something visible: the physical cost of looking good, such as pain, discomfort and effort. It is a cost that is normally not shown or thought about, maybe even hidden, when we look at someone and judge their appearance."
+  },
+  {
+   "id": "s2",
+   "label": "The artist",
+   "focus": "photo_mam",
+   "cam": {
+    "pos": [
+     -0.5,
+     1.35,
+     3.51
+    ],
+    "target": [
+     -2.877,
+     1.33,
+     1.221
+    ],
+    "fov": 30
+   },
+   "plate": [
+    55.4,
+    95.6,
+    8.3,
+    72
+   ],
+   "fit": [
+    "contain",
+    0.96
+   ],
+   "box": {
+    "obj": "photo_mam"
+   },
+   "clip": [
+    50,
+    100,
+    0,
+    100
+   ],
+   "kind": "paragraph",
+   "html": "Pacheco was born in São Paulo, Brazil, in 1961, where she also studied visual arts. She was born with a congenital condition, and because of it she went through many medical procedures and operations throughout her life. From early on, she therefore knew the instruments used to cut or pierce the body, such as scalpels and needles. In the early 1990s, she started using things from her own treatment, such as medical records and objects, as material for her artistic endeavours. In a 2019 interview with the journalist Cynthia Garcia, she explains that she got the blades and needles from medical suppliers, the same shops that supply hospitals, and combined them with small see-through beads. Speaking to the researcher Hiáscara Alves Pereira, she names two things: on the one hand, she is attracted to shine and seduction; on the other, she is afraid of being cut or pierced. The attraction and the fear are both within her, just as they are in the dress. It is important to mention that, according to Pacheco, some readings of her work, including those about gender, only came to her after she had made it, sometimes through other people’s interpretations."
+  },
+  {
+   "id": "s3",
+   "label": "An empty dress",
+   "focus": "pacheco",
+   "cam": {
+    "pos": [
+     0.1,
+     1.6,
+     3.4
+    ],
+    "target": [
+     0.0,
+     1.56,
+     0.0
+    ],
+    "fov": 30
+   },
+   "plate": [
+    50,
+    100,
+    0,
+    100
+   ],
+   "fit": [
+    "contain",
+    0.94
+   ],
+   "box": {
+    "obj": "pacheco",
+    "frac": [
+     0.04,
+     0.96,
+     0.55,
+     1.05
+    ]
+   },
+   "clip": [
+    50,
+    100,
+    0,
+    100
+   ],
+   "full": true,
+   "kind": "paragraph",
+   "html": "The dress itself measures 129 centimetres in height and hangs from a clear acrylic rod. There is no mannequin or body inside it, but the shape of the dress still outlines that of a body: the crystal upper part traces a bust and a neckline, and the long rows of metal below suggest how the dress would fall and sit on a person. Its silhouette qualifies it as eveningwear, an outfit for going out and being looked at. Laura Mulvey, a film theorist, writes about how women are shown in film. According to her, women on screen are “simultaneously looked at and displayed”, and their appearance is coded for “erotic impact”, so that, in her words, they stand for “to-be-looked-at-ness”. Pacheco herself names the erotic and seductive side: she groups her dresses under the title <em>Objetos sedutores</em>, which means “Seductive Objects”. The dress carries the same code of being looked at, but without a woman inside it. How can it still be read as feminine? Through the ornament, the sparkle and decoration, and the emphasis on the bust. All of these are gender conventions: the ways women present themselves, and the ways other people recognise someone as feminine. Precisely because nobody is inside it, the viewer has to bring their own assumptions about who would wear it, which also allows them to imagine themselves in it. However, the dress is not completely anonymous, because Pacheco used her own body measurements to make the dresses. The dress represents two identities at once: for one, a general feminine role that can be read and recognised by anyone, and at the same time, the body and medical history of the artist herself."
+  },
+  {
+   "id": "s4",
+   "label": "Rabanne",
+   "focus": "rabanne",
+   "cam": {
+    "pos": [
+     0.0,
+     1.15,
+     6.5
+    ],
+    "target": [
+     0.0,
+     1.15,
+     0.0
+    ],
+    "fov": 14
+   },
+   "plate": [
+    66.4,
+    84.8,
+    8.3,
+    50
+   ],
+   "fit": [
+    "contain",
+    0.95
+   ],
+   "box": {
+    "obj": "pacheco"
+   },
+   "clip": [
+    50,
+    100,
+    0,
+    51.5
+   ],
+   "extra": {
+    "cam": {
+     "pos": [
+      0.407,
+      0.85,
+      4.913
+     ],
+     "target": [
+      -1.627,
+      0.82,
+      0.346
+     ],
+     "fov": 14
+    },
+    "plate": [
+     16.9,
+     32.2,
+     8.3,
+     50
+    ],
+    "fit": [
+     "contain",
+     0.95
+    ],
+    "box": {
+     "obj": "rabanne",
+     "frac": [
+      0,
+      1,
+      0.44,
+      1
+     ]
+    },
+    "clip": [
+     15.9,
+     33.2,
+     0,
+     51.5
+    ]
+   },
+   "kind": "paragraph",
+   "html": "The way the metal pieces are linked together in rows reminded me of a Paco Rabanne dress: it has the same shine and the same sense of movement, and even in a still photograph one can imagine it swinging, clinking and reflecting the light. Rabanne called one of his first collections “12 Unwearable Dresses in Contemporary Materials”. The irony is that his dresses were called unwearable but people wore them, while Pacheco’s really cannot be worn, because the blades would cut whoever put it on. The blades are repeated across the whole lower part of Pacheco’s dress and together create a pattern that catches the light all the way down the skirt. Compared with the Rabanne dress, the blades do the job that sequins normally do and give the dress its glamour. However, the same blades that draw attention and make the dress attractive to look at would also make it unsafe to wear, meaning that attraction and danger both come from the same source."
+  },
+  {
+   "id": "s5",
+   "label": "The razor",
+   "focus": "blade",
+   "cam": {
+    "pos": [
+     1.69,
+     1.205,
+     0.555
+    ],
+    "target": [
+     1.69,
+     1.18,
+     0.375
+    ],
+    "fov": 30
+   },
+   "plate": [
+    50,
+    100,
+    0,
+    100
+   ],
+   "fit": [
+    "contain",
+    0.62
+   ],
+   "box": {
+    "obj": "blade",
+    "model": true
+   },
+   "clip": [
+    50,
+    100,
+    0,
+    100
+   ],
+   "full": true,
+   "seq": {
+    "frames": "assets/seq/stop05/frame_####.webp",
+    "count": 0,
+    "placeholder": "assets/seq/stop05/placeholder.webp"
+   },
+   "kind": "paragraph",
+   "html": "In my opinion, a razor blade also brings to mind an everyday tool, one used for shaving and removing body hair, and with it comes the expectation that visible skin should look smooth, an expectation that falls mainly on women in Western society. Consequently, the tool used to make the body “presentable” would usually stay out of sight, but here it becomes part of the look itself. Shaving, however, is only one way to read the razor in this dress; Pacheco herself connects sharp tools to her medical experience, so both readings can exist side by side. What the dress exposes is that an appearance looks effortless only as long as what is behind it stays hidden, and this dress puts the source of that discomfort right on the surface. The artist Gina Pane used the same tool in <em>Action Psyché</em> (1974), where she drew her face on a mirror with make-up and then cut herself with a razor blade close to her eyes. Pane made the cost of the beauty ritual real on her own skin, whereas Pacheco takes the body away, so the cut only happens in the viewer’s imagination."
+  },
+  {
+   "id": "s6",
+   "label": "The lived body",
+   "focus": "pearls",
+   "cam": {
+    "pos": [
+     2.85,
+     1.135,
+     1.43
+    ],
+    "target": [
+     2.828,
+     1.004,
+     1.172
+    ],
+    "fov": 24
+   },
+   "plate": [
+    62.3,
+    89.7,
+    8.3,
+    38
+   ],
+   "fit": [
+    "contain",
+    0.9
+   ],
+   "box": {
+    "obj": "pearls",
+    "model": true
+   },
+   "clip": [
+    50,
+    100,
+    0,
+    100
+   ],
+   "kind": "paragraph",
+   "html": "Liesbeth den Besten is a jewellery historian, and in her text “The Body” she uses the philosopher Merleau-Ponty’s idea of the <em>lived body</em>, meaning the body as a person experiences it from the inside, through touch and movement, and not as something to look at. Her example is the artist Katinka Kaskeline, who in 1999 had seven pearls sewn into the skin of her underarm. According to den Besten, the pearl is a classic symbol of status, adulthood and credibility, often worn by professional women, and viewers of Kaskeline’s work feel both “disgust and fascination” at the same time. For a woman, pearls can also suggest respectability, and sewing them into the skin makes it impossible to forget that jewellery is not only seen, but also carried and felt by the body. Pacheco’s dress, however, hangs empty, so the viewer has to imagine the contact with skin that Kaskeline actually made happen. From the outside, the rows of blades can be admired as a beautiful pattern, but from the inside they would be edges cutting into the flesh. In both cases the dress reads as feminine, but what matters in how we judge it shifts from looking at it to wearing it."
+  },
+  {
+   "id": "s7",
+   "label": "Armour",
+   "focus": "pacheco",
+   "cam": {
+    "pos": [
+     -0.36,
+     1.08,
+     0.36
+    ],
+    "target": [
+     -0.02,
+     0.97,
+     0.0
+    ],
+    "fov": 24
+   },
+   "via_before": [
+    [
+     2.0,
+     1.3,
+     3.0
+    ],
+    [
+     0.6,
+     1.25,
+     2.2
+    ]
+   ],
+   "plate": [
+    50,
+    100,
+    0,
+    100
+   ],
+   "fit": [
+    "cover",
+    1.15
+   ],
+   "box": {
+    "world": [
+     -0.09,
+     0.9,
+     -0.02,
+     0.05,
+     1.04,
+     0.02
+    ]
+   },
+   "clip": [
+    50,
+    100,
+    0,
+    100
+   ],
+   "full": true,
+   "seq": {
+    "frames": "assets/seq/stop07/frame_####.webp",
+    "count": 0,
+    "placeholder": "assets/seq/stop07/placeholder.webp"
+   },
+   "kind": "paragraph",
+   "html": "Another interpretation of Pacheco’s work is that of armour. Pacheco herself remembers young viewers seeing it as protection: teenagers said that every woman should wear a dress like that, so as not to risk being raped. The sharp edges would stop people from coming close or touching the wearer without being invited, so the dress attracts attention but at the same time sets a boundary. Dressing up to be seen can also involve pleasure and choice; it does not only have to be forced upon you, and wanting to be looked at is not automatically a bad thing. Mulvey describes the woman on screen as the passive object of a look she does not control. Here, the blades could give the wearer some control over how close others can come. The contradiction is that the same edges that keep others away and protect the wearer would hurt the person inside at the same time."
+  },
+  {
+   "id": "s9",
+   "label": "Conclusion",
+   "focus": "gallery",
+   "cam": {
+    "pos": [
+     0.45,
+     1.75,
+     11.5
+    ],
+    "target": [
+     0.45,
+     0.95,
+     0.8
+    ],
+    "fov": 30
+   },
+   "plate": [
+    50,
+    100,
+    0,
+    100
+   ],
+   "fit": [
+    "contain",
+    0.82
+   ],
+   "box": {
+    "objs": [
+     "rabanne",
+     "pacheco"
+    ]
+   },
+   "clip": [
+    50,
+    100,
+    0,
+    100
+   ],
+   "full": true,
+   "kind": "paragraph",
+   "html": "The dress is conventional, as it uses a typical eveningwear silhouette and shine to draw attention, and at the same time transgressive, by using sharp tools as an ornament that is normally supposed to flatter the skin but in this case would lead to injuries. What is innovative in Pacheco’s approach is that she takes the body away fully: unlike in Pane’s work, nobody gets hurt. This leaves room for viewers to question things by themselves, which is a big difference from watching somebody suffer: here, they have to imagine the suffering themselves. Maybe this is even more powerful, because even empty, the dress makes the feminine social role visible: it forces the viewer to imagine not only wearing the dress, but how it would feel to occupy and live inside that role."
+  },
+  {
+   "id": "references",
+   "label": "References",
+   "focus": "gallery",
+   "kind": "references",
+   "cam": {
+    "pos": [
+     0.4,
+     1.6,
+     9.0
+    ],
+    "target": [
+     9.0,
+     1.6,
+     14.0
+    ],
+    "fov": 30
+   },
+   "plate": null,
+   "clip": [
+    50,
+    100,
+    0,
+    100
+   ],
+   "items": [
+    "All online sources accessed 28 November 2026.",
+    "den Besten, L. (2011) ‘The Body’, in <em>On Jewellery: A Compendium of International Contemporary Art Jewellery</em>. Stuttgart: Arnoldsche Art Publishers.",
+    "Garcia, C. (2019) ‘Transformative Art: Nazareth Pacheco on Using Pain and Grief in Her Work’, <em>Newcity Brazil</em>, 4 June. Available at: <a href=\"https://www.newcitybrazil.com/2019/06/04/transformative-art-nazareth-pacheco-on-using-pain-and-grief-in-her-work/\" target=\"_blank\" rel=\"noopener\">https://www.newcitybrazil.com/2019/06/04/transformative-art-nazareth-pacheco-on-using-pain-and-grief-in-her-work/</a>",
+    "MAM São Paulo (n.d.) <em>Nazareth Pacheco, Sem título, 1997</em>. Crystals, beads, razor blades, nylon and acrylic cylinder, 129 × 39.5 × 8 cm, accession 1997.061-000. Google Arts &amp; Culture. Available at: <a href=\"https://artsandculture.google.com/asset/untitled-nazareth-pacheco/vgECE_8C42Jnow\" target=\"_blank\" rel=\"noopener\">https://artsandculture.google.com/asset/untitled-nazareth-pacheco/vgECE_8C42Jnow</a>",
+    "Mulvey, L. (1975) ‘Visual Pleasure and Narrative Cinema’, <em>Screen</em>, 16(3), pp. 6–18.",
+    "Pacheco, N. (n.d.) <em>Objetos sedutores: Vestidos (1997–2013)</em>. Available at: <a href=\"https://www.saudeemmovimento.com.br/sites4/nazarethpacheco/portu/comercio.asp?cod_Artista=1&amp;cod_Serie=5&amp;cod_menu_obras=1&amp;flg_Lingua=1\" target=\"_blank\" rel=\"noopener\">https://www.saudeemmovimento.com.br/sites4/nazarethpacheco/portu/comercio.asp?cod_Artista=1&amp;cod_Serie=5&amp;cod_menu_obras=1&amp;flg_Lingua=1</a>",
+    "Pereira, H. A. (2012) <em>O corpo na poética de Nazareth Pacheco na década de 1990</em>. Master’s dissertation. Vitória: Universidade Federal do Espírito Santo. Available at: <a href=\"https://repositorio.ufes.br/server/api/core/bitstreams/c5b50421-bd26-427a-8471-a2da24836ae2/content\" target=\"_blank\" rel=\"noopener\">https://repositorio.ufes.br/server/api/core/bitstreams/c5b50421-bd26-427a-8471-a2da24836ae2/content</a>",
+    "Rijksmuseum (n.d.) <em>Paco Rabanne, Dress, 1967</em>. Aluminium plates and rings, BK-2019-13. Available at: <a href=\"https://www.rijksmuseum.nl/en/collection/BK-2019-13\" target=\"_blank\" rel=\"noopener\">https://www.rijksmuseum.nl/en/collection/BK-2019-13</a>",
+    "The Irish Times (2023) ‘Paco Rabanne obituary: A radical fashion designer before turning to perfume’, <em>The Irish Times</em>, 10 February. Available at: <a href=\"https://www.irishtimes.com/obituaries/2023/02/10/paco-rabanne-obituary-a-radical-fashion-designer-before-turning-to-perfume-2/\" target=\"_blank\" rel=\"noopener\">https://www.irishtimes.com/obituaries/2023/02/10/paco-rabanne-obituary-a-radical-fashion-designer-before-turning-to-perfume-2/</a>",
+    "Venice International Performance Art Week (2014) <em>Gina Pane: Psyche (1974)</em>. Available at: <a href=\"https://veniceperformanceart.org/the-art-week/ritual-body-political-body-2014/artists/gina-pane\" target=\"_blank\" rel=\"noopener\">https://veniceperformanceart.org/the-art-week/ritual-body-political-body-2014/artists/gina-pane</a>"
+   ]
+  }
+ ]
+}

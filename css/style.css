@@ -1,0 +1,209 @@
+/* Made to be looked at: the essay as a printed spread (research/layout/LAYOUT_SPEC.md).
+   The viewport is an open spread: left page 0–50vw, right page 50–100vw, spine never drawn.
+   One face (Times New Roman), black on pure white, no greys, rules or boxes. The 3D room
+   behind is the photograph: it is rendered only inside the page that holds the plate. */
+
+:root {
+  --paper: #ffffff;
+  --ink:   #000000;
+
+  --times: "Times New Roman", "Times New Roman MT", Times, Tinos, "Liberation Serif", serif;
+
+  /* spread grid */
+  --m-out: 4.4vw;
+  --m-in:  5.4vw;
+  --g:     1vw;
+  --area:  40.2vw;
+  --w-body: 33.33vw;
+  --w-half: 19.6vw;
+  --top:   8.3vh;
+  --rh-top: 4.6vh;
+  --folio-bottom: 4.2vh;
+  --L0: var(--m-out);
+  --R0: calc(50vw + var(--m-in));
+
+  /* type */
+  --fs-body:    clamp(16px, 1.2vw, 20px);
+  --lh-body:    1.4;
+  --fs-small:   clamp(12px, 0.9vw, 15px);
+  --fs-note:    clamp(11.5px, 0.85vw, 14px);
+  --fs-capname: clamp(19px, 1.55vw, 26px);
+  --fs-stand:   clamp(18px, 1.5vw, 26px);
+  --fs-large:   clamp(24px, 2.3vw, 38px);
+  --fs-concl:   clamp(26px, 2.6vw, 44px);
+  --fs-quote:   clamp(28px, 2.4vw, 40px);
+  --fs-dek:     3.9vh;
+  --fs-credit:  clamp(14px, 1.9vh, 19px);
+  --fs-display: 10.8vh;
+}
+
+* { box-sizing: border-box; }
+html, body { background: var(--paper); color: var(--ink); }
+html { scroll-behavior: auto; scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
+body {
+  margin: 0;
+  font-family: var(--times);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+p, h1, h2, ol { margin: 0; }
+em { font-style: italic; }
+a { color: inherit; }
+::selection { background: var(--ink); color: var(--paper); }
+
+/* ---------- Layers ---------- */
+#stage {
+  position: fixed; inset: 0;
+  width: 100vw; height: 100vh;
+  display: block;
+  opacity: 0;
+  transition: opacity 1400ms cubic-bezier(.2,.6,.2,1);
+}
+body.is-ready #stage { opacity: 1; }
+#seq-layer { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+.seq { position: absolute; display: block; opacity: 0; background: var(--paper); }
+body.nav-page { overflow: hidden; height: 100vh; overscroll-behavior: none; touch-action: none; }
+
+/* Page-turn control (option A): sits on the right page, beside the folio. */
+.turn {
+  position: fixed; z-index: 5;
+  right: calc(var(--m-out) + 3.2em); bottom: var(--folio-bottom);
+  font: 400 var(--fs-small)/1 var(--times);
+  text-decoration: none;
+}
+.turn:hover { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+body.is-full .turn { right: var(--m-out); }
+
+/* ---------- Furniture ---------- */
+.rh, .folio {
+  position: fixed; z-index: 4;
+  font: 700 var(--fs-small)/1 var(--times);
+  transition: opacity 300ms ease;
+}
+.rh-l { left: var(--m-out); top: var(--rh-top); }
+.rh-r { right: var(--m-out); top: var(--rh-top); text-align: right; }
+.folio-l { left: var(--m-out); bottom: var(--folio-bottom); }
+.folio-r { right: var(--m-out); bottom: var(--folio-bottom); }
+body.is-full .rh-r, body.is-full .folio-r { opacity: 0; }
+
+.index {
+  position: fixed; z-index: 4;
+  left: 11.267vw; width: var(--w-body);
+  bottom: var(--folio-bottom);
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  column-gap: 1.1em; row-gap: 0.1em;
+  font: 400 var(--fs-small)/1.25 var(--times);
+}
+/* the last line's baseline sits on the folio baseline */
+.index a {
+  text-decoration: none;
+  white-space: nowrap;
+  line-height: 1;
+}
+.index a:hover { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+.index a[aria-current="true"] { font-weight: 700; }
+.index a:focus-visible, .spread a:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- Spreads ---------- */
+.spread {
+  position: fixed; inset: 0; z-index: 3;
+  opacity: 0; visibility: hidden;
+  pointer-events: none;
+}
+.spread.is-on { visibility: visible; }
+.spread a { pointer-events: auto; }
+.spread > * { position: absolute; }
+
+.body { text-align: justify; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 6 3 2; text-wrap: pretty; hanging-punctuation: first; }
+.body p + p { margin-top: calc(var(--lh-body) * 1em); }
+.ragged { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+.bold { font-weight: 700; }
+.cols { column-count: 2; column-gap: var(--g); width: var(--area); }
+
+/* S0 title */
+.display {
+  left: var(--L0); top: 7.6vh; max-width: var(--area);
+  font: 700 var(--fs-display)/0.9 var(--times);
+  letter-spacing: -0.035em;
+}
+.display .dek {
+  display: block; margin-top: 1.4vh;
+  font: 700 var(--fs-dek)/1.05 var(--times);
+  letter-spacing: -0.015em;
+}
+.credits { left: var(--L0); bottom: 12.5vh; font: 700 var(--fs-credit)/1.15 var(--times); }
+
+/* S1 standfirst */
+.stand {
+  left: var(--L0); width: var(--area); top: 50vh; transform: translateY(-50%);
+  font: 700 var(--fs-stand)/1.13 var(--times);
+  letter-spacing: -0.005em;
+}
+
+/* captions */
+.cap-c { transform: translateX(-50%); max-width: 25vw; width: max-content; text-align: center; }
+.cap-name { font: 700 var(--fs-capname)/1.15 var(--times); }
+.cap-obj  { font: 700 var(--fs-small)/1.3 var(--times); }
+.cap-desc { font: 400 var(--fs-small)/1.3 var(--times); }
+.cap-l { bottom: var(--folio-bottom); width: var(--w-half); font: 400 var(--fs-small)/1.3 var(--times); text-align: left; }
+.cap-opp { left: var(--L0); bottom: 9.8vh; width: var(--w-body); font: 400 var(--fs-small)/1.3 var(--times); }
+.cap-opp.is-centred { width: var(--area); text-align: center; }
+.name-line { font: 700 var(--fs-small)/1.3 var(--times); }
+
+/* S5 pull quote */
+.pq {
+  left: var(--L0); width: var(--area); top: 26vh; text-align: center;
+  font: 700 var(--fs-quote)/1.08 var(--times);
+  letter-spacing: -0.01em;
+  padding: 0 2.4vw;
+}
+
+/* S6 and S9 statements */
+.statement { left: var(--L0); top: var(--top); width: var(--area); font: 400 var(--fs-large)/1.18 var(--times); letter-spacing: -0.005em; }
+.statement.is-concl { font: 400 var(--fs-concl)/1.15 var(--times); letter-spacing: -0.01em; }
+
+/* S10 references */
+.refs-wrap > .refs { position: absolute; }
+.refs { top: var(--top); width: var(--w-half); font: 400 var(--fs-note)/1.3 var(--times); }
+.refs p { padding-left: 1em; text-indent: -1em; overflow-wrap: anywhere; text-align: left; }
+.refs p + p { margin-top: 1.3em; }
+.refs a { text-decoration: none; }
+.refs a:hover { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+.refs h2 { font: 700 var(--fs-small)/1.3 var(--times); margin-bottom: 1.3em; }
+
+.noscript { font-family: var(--times); padding: 2rem; }
+
+/* ---------- 1280-ish: the index may wrap to three lines ---------- */
+@media (max-width: 1300px) {
+  .cap-opp { bottom: 11.5vh; }
+}
+
+/* ---------- Narrow screens: one page at a time. The plate takes the top third,
+   the text flows below it in one column; furniture shrinks to the running head. ---------- */
+@media (max-width: 900px) {
+  :root {
+    --fs-body: 13.5px; --fs-stand: 15.5px; --fs-large: 17px; --fs-concl: 19px;
+    --fs-display: 44px; --fs-dek: 19px; --fs-credit: 12.5px; --fs-small: 11.5px; --fs-note: 10.5px;
+  }
+  .index, .rh-r, .folio, .pq, .cap-opp, .cap-l, .cap-c, .name-line { display: none; }
+  .rh-l { left: 16px; top: 14px; }
+  .spread { display: flex; flex-direction: column; gap: 12px; padding: 35vh 16px 4vh; }
+  .spread > *, .refs-wrap > .refs {
+    position: static !important; transform: none !important;
+    width: auto !important; max-width: none !important; left: auto !important; top: auto !important; bottom: auto !important;
+  }
+  .spread--title { padding-top: 35vh; }
+  .cols { column-count: 1; }
+  .refs-wrap { columns: 2; column-gap: 12px; }
+  .refs { break-inside: avoid; margin-bottom: 1.3em; }
+  .spread--references { padding-top: 7vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #stage, .rh, .folio { transition: none; }
+}
