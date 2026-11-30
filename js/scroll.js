@@ -96,10 +96,11 @@ const blocks = secs.map((sec) => {
   return el;
 });
 
+// The index was removed from the page on 30 Nov (Kai); the code stays optional so it can come back.
 const indexEl = document.getElementById('index');
-indexEl.innerHTML = INDEX.map(([id, , label]) => `<a href="#${id}">${label === 'Sem título' ? `<em>${label}</em>` : label}</a>`).join('');
-const indexLinks = [...indexEl.querySelectorAll('a')];
-if (MODE === 't') {
+if (indexEl) indexEl.innerHTML = INDEX.map(([id, , label]) => `<a href="#${id}">${label === 'Sem título' ? `<em>${label}</em>` : label}</a>`).join('');
+const indexLinks = indexEl ? [...indexEl.querySelectorAll('a')] : [];
+if (MODE === 't' && indexEl) {
   indexEl.insertAdjacentHTML('beforeend', '<span class="walls-switch">Walls&ensp;<button type="button" data-w="soft">soft</button>&thinsp;/&thinsp;<button type="button" data-w="clear">clear</button></span>');
 }
 const rhL = document.getElementById('rh-l');
