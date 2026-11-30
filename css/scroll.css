@@ -31,7 +31,7 @@ body.nav-scroll #stage { left: 0; width: 100vw; height: 100vh; z-index: 0; }
 .block .body { width: var(--w-body); }
 .block .cap { width: var(--w-body); font: 400 var(--fs-small)/1.3 var(--times); margin-top: 2.2em; }
 
-.block--title { justify-content: space-between; padding-top: 7.6vh; padding-bottom: 12.5vh; }
+.block--title { justify-content: space-between; padding-top: 7.6vh; padding-bottom: 18vh; }
 .block--title .display { font: 700 var(--fs-display)/0.9 var(--times); letter-spacing: -0.035em; }
 .block--title .display .dek { display: block; margin-top: 1.4vh; font: 700 var(--fs-dek)/1.05 var(--times); letter-spacing: -0.015em; }
 .block--title .credits { margin-top: auto; font: 700 var(--fs-credit)/1.15 var(--times); }

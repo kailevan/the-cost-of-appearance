@@ -13,7 +13,7 @@ import * as THREE from 'three';
 import { createStage, loadObjects } from './stage.js';
 import { buildPath } from './camera-path.js';
 import { createFraming } from './framing.js';
-import { INDEX, RH_RIGHT, PULL_QUOTE } from './spreads.js';
+import { INDEX } from './spreads.js';
 import { applyPaper } from './paper.js';
 import { buildTunnel, placeOnWall, solidBox, frameAt, worldAt, tunnelCoords, HW } from './tunnel.js';
 applyPaper();
@@ -55,16 +55,19 @@ const focusOf = (sec) => (sec.focusIds ? sec.focusIds : sec.box?.objs ? sec.box.
 
 // ---------- Text ----------
 const P = (html) => `<p>${html}</p>`;
-const kicker = (sec) => {
-  const row = INDEX.find((r) => r[0] === sec.id);
-  return row ? `<p class="kicker">${row[1]}&ensp;${row[2] === 'Sem título' || row[2] === 'Saia' ? `<em>${row[2]}</em>` : row[2]}</p>` : '';
+// Kai's rule (30 Nov): no numbered labels; a paragraph's first sentence is bold when it
+// introduces a new thing or thought. The conclusion only gathers what came before, so it stays plain.
+const LEAD = new Set(['s1', 's2', 's3', 's4', 's5', 's6', 's7']);
+const lead = (sec) => {
+  if (!LEAD.has(sec.id)) return sec.html;
+  const m = sec.html.match(/^([\s\S]+?[.?!][”’]?)(?=\s+[A-Z“‘<])/);
+  return m ? `<strong>${m[1]}</strong>${sec.html.slice(m[1].length)}` : sec.html;
 };
 const CAPTION = {
   s1: 'Opposite: 3D reconstruction after Nazareth Pacheco, <em>Sem título</em>, 1997.',
   s2: 'Opposite: Nazareth Pacheco, <em>Sem título</em>, 1997. Crystals, beads, razor blades, nylon and acrylic cylinder, 129 × 39.5 × 8 cm. MAM São Paulo, 1997.061-000. © MAM São Paulo. Photograph: Romulo Fialdini, reproduced from Pereira (2012), fig. 37.',
   s3: 'Opposite: 3D reconstruction after Nazareth Pacheco, <em>Sem título</em>, 1997, bodice and neckline.',
   s4: MODE !== 'c' ? 'Opposite: 3D reconstruction after Paco Rabanne, dress, 1967. Aluminium plates and rings. Rijksmuseum, Amsterdam, BK-2019-13.' : 'Opposite, left: Paco Rabanne, mini dress, 1967. Right: Nazareth Pacheco, <em>Sem título</em>, 1997. Both reconstructions.',
-  s9: MODE === 't' ? '' : 'Opposite: every piece in the essay, in one room.',
   s5: 'Opposite: 3D model of a double-edge razor blade, 43 × 22 mm.',
   s6: 'Opposite, front: 3D model of seven knotted pearls, a stand-in for Katinka Kaskeline’s 1999 work, of which no photograph is published. Behind: Peter Skubic, <em>Schmuck unter der Haut</em> (Jewellery under the Skin), 1975, reproduced from den Besten (2011), fig. 97.',
   s7: MODE === 't'
@@ -73,21 +76,13 @@ const CAPTION = {
   s8: 'Opposite: Nazareth Pacheco, <em>Saia</em>, 2010. Crystal and scalpel blades, 60 × 60 × 8 cm. Courtesy Galeria Murilo Castro. Image: Artsy.',
 };
 function blockHTML(sec) {
-  const t = sec.html, cap = CAPTION[sec.id] ? `<p class="cap">${CAPTION[sec.id]}</p>` : '';
+  const cap = CAPTION[sec.id] ? `<p class="cap">${CAPTION[sec.id]}</p>` : '';
   switch (sec.id) {
     case 'title':
-      return `<h1 class="display">The cost of appearance<span class="dek">Nazareth Pacheco’s razor blade dress.</span></h1>
-        <p class="credits">Essay by Kai Levan<br>Culture and Identities, IFM Paris, 2026<br>Reconstruction after Nazareth Pacheco, <em>Sem título</em> (1997)</p>
-        <p class="hint">Scroll to read</p>`;
-    case 's1': return `${kicker(sec)}<div class="body">${P(t)}</div>${cap}`;   // the v5 intro is too long for the large lead type
-    case 's5': return `${kicker(sec)}<p class="pq">‘${PULL_QUOTE}’</p><div class="body">${P(t)}</div>${cap}`;
-    case 's6': {
-      const i = t.indexOf('p. 125).') + 'p. 125).'.length;
-      return `${kicker(sec)}<div class="body">${P(t)}</div>${cap}`;
-    }
-    case 's9': return `${kicker(sec)}<div class="body">${P(t)}</div>${cap}`;
-    case 'references': return `${kicker(sec)}<div class="refs">${sec.items.map(P).join('')}</div>`;
-    default: return `${kicker(sec)}<div class="body">${P(t)}</div>${cap}`;
+      return `<h1 class="display">The cost of appearance<span class="dek">in Nazareth Pacheco’s razor blade dress</span></h1>
+        <p class="credits">Essay by Kai Levan<br>Culture and Identities, IFM Paris, 2026</p>`;
+    case 'references': return `<p class="kicker">References</p><div class="refs">${sec.items.map(P).join('')}</div>`;
+    default: return `<div class="body">${P(lead(sec))}</div>${cap}`;
   }
 }
 const flow = document.getElementById('flow');
@@ -102,13 +97,12 @@ const blocks = secs.map((sec) => {
 });
 
 const indexEl = document.getElementById('index');
-indexEl.innerHTML = INDEX.map(([id, n, label]) => `<a href="#${id}">${n}&thinsp;${label}</a>`).join('');
+indexEl.innerHTML = INDEX.map(([id, , label]) => `<a href="#${id}">${label === 'Sem título' ? `<em>${label}</em>` : label}</a>`).join('');
 const indexLinks = [...indexEl.querySelectorAll('a')];
 if (MODE === 't') {
   indexEl.insertAdjacentHTML('beforeend', '<span class="walls-switch">Walls&ensp;<button type="button" data-w="soft">soft</button>&thinsp;/&thinsp;<button type="button" data-w="clear">clear</button></span>');
 }
-const rhL = document.getElementById('rh-l'), rhR = document.getElementById('rh-r');
-const folioL = document.getElementById('folio-l'), folioR = document.getElementById('folio-r');
+const rhL = document.getElementById('rh-l');
 
 // ---------- Stage ----------
 const canvas = document.getElementById('stage');
@@ -385,9 +379,6 @@ function updateUi(force = false) {
   active = i;
   const sec = secs[i];
   rhL.textContent = i === 0 ? 'Culture and Identities' : 'The cost of appearance';
-  rhR.innerHTML = RH_RIGHT[sec.id] || '';
-  folioL.textContent = String(2 * i + 2);
-  folioR.textContent = String(2 * i + 3);
   indexLinks.forEach((a) => a.setAttribute('aria-current', a.hash === `#${sec.id}` ? 'true' : 'false'));
 }
 
