@@ -19,6 +19,10 @@
   </script>
 </head>
 <body class="nav-scroll">
+  <!-- Loading screen: one black line and a percentage until everything is ready (js/loader.js). -->
+  <div class="loader" id="loader" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div class="loader-in"><div class="loader-line"></div><p class="loader-pc">0%</p></div>
+  </div>
   <!-- The 3D room: the right page (top band on phones). -->
   <canvas id="stage" aria-hidden="true"></canvas>
 

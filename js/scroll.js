@@ -15,6 +15,7 @@ import { buildPath } from './camera-path.js';
 import { createFraming } from './framing.js';
 import { INDEX } from './spreads.js';
 import { applyPaper } from './paper.js';
+import { loading } from './loader.js';
 import { buildTunnel, placeOnWall, solidBox, frameAt, worldAt, tunnelCoords, HW } from './tunnel.js';
 applyPaper();
 
@@ -521,6 +522,7 @@ await document.fonts?.ready;
     [].concat(o.material).forEach((m) => { for (const k in m) if (m[k]?.isTexture) renderer.initTexture(m[k]); });
   });
   try { await renderer.compileAsync(scene, camera); } catch { renderer.compile(scene, camera); }
+  loading.step(0.97);
   hidden.forEach((id) => { gallery.byId[id].visible = false; });
 }
 measure();
@@ -539,7 +541,7 @@ if (TUN) {
   }));
   mark();
 }
-requestAnimationFrame(() => { document.body.classList.add('is-ready'); render(); });
+requestAnimationFrame(() => { document.body.classList.add('is-ready'); render(); loading.done(); });
 
 // QA: which pieces are in view while resting on each stop (only that stop's own should be).
 function popCheck() {

@@ -2,6 +2,7 @@
 // studio environment that only metal and glass can see.
 import * as THREE from 'three';
 import { BUILDERS, plinth } from './placeholders.js';
+import { loading } from './loader.js';
 
 // The studio reflection map. Loaded models get it as their own envMap: since r163, three
 // ignores material.envMapIntensity for materials that only inherit scene.environment.
@@ -301,12 +302,18 @@ export async function loadObjects(scene, renderer, defs, variant) {
     return gltfLoader;
   }
 
+  // The loading screen counts bytes: register every file first, so the line never runs back.
+  for (const d of defs) {
+    if (d.kind === 'photo') { if (d.image) loading.expect(d.image, 1e6); }
+    else { const p = d.glb?.[variant] || d.glb?.hand; if (p) loading.expect(p, 4e6); }
+  }
+
   await Promise.all(defs.map(async (d) => {
     let node;
     if (d.kind === 'photo') {
       let tex = null;
       if (d.image) {
-        tex = await texLoader.loadAsync(d.image);
+        try { tex = await texLoader.loadAsync(d.image); } finally { loading.fileDone(d.image); }
         tex.colorSpace = THREE.SRGBColorSpace;
         tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
       }
@@ -316,7 +323,7 @@ export async function loadObjects(scene, renderer, defs, variant) {
       const tries = [[variant, d.glb?.[variant]], ['hand', d.glb?.hand]].filter(([, p]) => p);
       for (const [v, path] of tries) {
         try {
-          const gltf = await (await getGltfLoader()).loadAsync(path);
+          const gltf = await (await getGltfLoader()).loadAsync(path, (e) => loading.file(path, e.loaded, e.total));
           node = mountModel(d, gltf.scene, d.fit?.[v] || {});
           node.userData.variant = v;
           break;
@@ -324,6 +331,7 @@ export async function loadObjects(scene, renderer, defs, variant) {
           console.warn(`Model ${path} did not load; trying the next option.`, e);
         }
       }
+      tries.forEach(([, p]) => loading.fileDone(p));
       if (!node) node = BUILDERS[d.placeholder](d);
     }
     const root = new THREE.Group();
